@@ -32,7 +32,8 @@ const googleSansCode = localFont({
 
 export const metadata: Metadata = {
   title: "Alex Landra — Product Designer",
-  description: "Portfolio of Alex Landra, Product Designer. New site coming soon.",
+  description:
+    "Alex Landra, Product Design Lead @ Bending Spoons. Portfolio launching soon.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
