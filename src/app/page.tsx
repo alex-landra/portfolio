@@ -7,7 +7,7 @@ const companies = [
 
 export default function Home() {
   return (
-    <div className="hero-bg flex min-h-screen flex-col">
+    <div className="hero-bg flex min-h-dvh flex-col">
       <header className="flex items-center justify-between px-5 pt-5 text-sm">
         <span className="font-mono lowercase">alex landra</span>
         <a
