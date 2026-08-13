@@ -53,3 +53,24 @@ body {
 .cursor-blink {
   animation: cursor-blink 1s step-end infinite;
 }
+
+.social-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-color: var(--foreground);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  transition:
+    background-color 300ms,
+    transform 300ms;
+}
+
+.social-icon:hover {
+  background-color: var(--accent);
+  transform: scale(1.1);
+}

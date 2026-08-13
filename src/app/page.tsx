@@ -10,17 +10,45 @@ export default function Home() {
     <div className="hero-bg flex min-h-dvh flex-col">
       <header className="flex items-center justify-between px-5 pt-5 text-sm">
         <span className="font-mono lowercase">alex landra</span>
-        <a
-          href="mailto:alex.landra997@gmail.com"
-          className="group font-mono lowercase transition-colors duration-300 hover:text-[var(--accent)]"
-        >
-          <span className="underline decoration-1 underline-offset-4">
-            get in touch
-          </span>
-          <span className="ml-1 inline-block -translate-y-px opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100">
-            ↗
-          </span>
-        </a>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <a
+              href="https://www.linkedin.com/in/alex-landra/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="flex items-center"
+            >
+              <span
+                className="social-icon"
+                style={{ maskImage: "url(/icons/linkedin.svg)", WebkitMaskImage: "url(/icons/linkedin.svg)" }}
+              />
+            </a>
+            <a
+              href="https://www.instagram.com/alexxlandra_/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="flex items-center"
+            >
+              <span
+                className="social-icon"
+                style={{ maskImage: "url(/icons/instagram.svg)", WebkitMaskImage: "url(/icons/instagram.svg)" }}
+              />
+            </a>
+          </div>
+          <a
+            href="mailto:alex.landra997@gmail.com"
+            className="group flex items-center font-mono lowercase transition-colors duration-300 hover:text-[var(--accent)]"
+          >
+            <span className="underline decoration-1 underline-offset-4">
+              get in touch
+            </span>
+            <span className="ml-1 inline-block -translate-y-px opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100">
+              ↗
+            </span>
+          </a>
+        </div>
       </header>
 
       <main className="flex flex-1 flex-col justify-center px-6">
