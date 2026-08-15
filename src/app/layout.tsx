@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${gloock.variable} ${googleSansCode.variable} antialiased`}
+      className={`${gloock.variable} ${googleSansCode.variable} scroll-smooth antialiased`}
     >
       <body className="flex flex-col">{children}</body>
     </html>
