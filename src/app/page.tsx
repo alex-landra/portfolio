@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import AboutSection from "@/components/AboutSection";
 import ExperienceSection from "@/components/ExperienceSection";
+import FloatingNav from "@/components/FloatingNav";
 import ProjectsSection from "@/components/ProjectsSection";
 import SectionNav from "@/components/SectionNav";
 
@@ -44,7 +45,7 @@ export default function Home() {
   return (
     <div className="hero-bg flex min-h-dvh flex-col">
       <div id="home" className="flex min-h-dvh flex-col">
-        <header className="flex items-center justify-between px-5 pt-5 text-sm">
+        <header className="flex items-center justify-between px-5 pt-5 text-[15px]">
           <span className="font-mono lowercase">alex landra</span>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
@@ -121,6 +122,8 @@ export default function Home() {
       <AboutSection />
       <ProjectsSection />
       <ExperienceSection />
+
+      <FloatingNav />
     </div>
   );
 }
