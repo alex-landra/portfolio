@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SECTIONS, useActiveSection } from "@/lib/useActiveSection";
+import { SECTIONS } from "@/lib/sections";
 import NavLink from "./NavLink";
 
 // Scrappy floating nav: shows up once the hero scrolls out of view, so you
 // always have a way to jump between sections. Can get a nicer treatment
 // later (this is intentionally minimal for now).
 export default function FloatingNav() {
-  const activeId = useActiveSection();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -34,7 +33,7 @@ export default function FloatingNav() {
       }}
     >
       {SECTIONS.map(({ id, label }) => (
-        <NavLink key={id} id={id} label={label} isActive={activeId === id} />
+        <NavLink key={id} id={id} label={label} />
       ))}
     </nav>
   );

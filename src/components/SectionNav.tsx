@@ -1,11 +1,7 @@
-"use client";
-
-import { SECTIONS, useActiveSection } from "@/lib/useActiveSection";
+import { SECTIONS } from "@/lib/sections";
 import NavLink from "./NavLink";
 
 export default function SectionNav({ visible }: { visible: boolean }) {
-  const activeId = useActiveSection();
-
   return (
     <ul
       className="mt-8 space-y-1 text-left font-mono md:mt-10 md:text-center"
@@ -17,7 +13,7 @@ export default function SectionNav({ visible }: { visible: boolean }) {
     >
       {SECTIONS.map(({ id, label }) => (
         <li key={id}>
-          <NavLink id={id} label={label} isActive={activeId === id} />
+          <NavLink id={id} label={label} />
         </li>
       ))}
     </ul>
