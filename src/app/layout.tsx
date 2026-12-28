@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import localFont from "next/font/local";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const gloock = localFont({
@@ -40,9 +42,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${gloock.variable} ${googleSansCode.variable} scroll-smooth antialiased`}
     >
-      <body className="flex flex-col">{children}</body>
+      <body className="flex flex-col">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {THEME_INIT_SCRIPT}
+        </Script>
+        {children}
+      </body>
     </html>
   );
 }

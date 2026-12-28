@@ -25,7 +25,7 @@ const ENTRIES = [
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="px-6 py-10 md:py-16">
+    <section id="experience" className="px-6 pt-10 pb-32 md:pt-16 md:pb-36">
       <div className="mx-auto flex max-w-[800px] flex-col gap-3">
         {ENTRIES.map((entry, i) => (
           <Reveal key={entry.role} delay={i * 70}>

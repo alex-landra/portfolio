@@ -1,9 +1,45 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
   --background: #0e0f0c;
   --foreground: #e1ebd4;
   --accent: #b8ff75;
+  --grid-line: rgba(255, 255, 255, 0.06);
+  --hero-glow: rgba(255, 255, 255, 0.09);
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-hover: rgba(255, 255, 255, 0.2);
+  --aura: rgba(184, 255, 117, 0.12);
+  --pill-fill: rgba(255, 255, 255, 0.05);
+  --pill-border: rgba(255, 255, 255, 0.16);
+  --pill-highlight: rgba(255, 255, 255, 0.45);
+  --pill-shade: rgba(255, 255, 255, 0.06);
+  --pill-shadow: rgba(0, 0, 0, 0.35);
+  --sheen-pill: rgba(255, 255, 255, 0.12);
+  --sheen-card: rgba(184, 255, 117, 0.07);
+  --ring-glow: rgba(184, 255, 117, 0.4);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f2f4ea;
+  --foreground: #14180f;
+  --accent: #3f7a0e;
+  --grid-line: rgba(0, 0, 0, 0.06);
+  --hero-glow: rgba(0, 0, 0, 0.05);
+  --glass-bg: rgba(255, 255, 255, 0.42);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-border-hover: rgba(0, 0, 0, 0.18);
+  --aura: rgba(63, 122, 14, 0.1);
+  --pill-fill: rgba(255, 255, 255, 0.4);
+  --pill-border: rgba(0, 0, 0, 0.07);
+  --pill-highlight: rgba(255, 255, 255, 0.95);
+  --pill-shade: rgba(255, 255, 255, 0.3);
+  --pill-shadow: rgba(0, 0, 0, 0.1);
+  --sheen-pill: rgba(255, 255, 255, 0.55);
+  --sheen-card: rgba(63, 122, 14, 0.06);
+  --ring-glow: rgba(63, 122, 14, 0.32);
 }
 
 @theme inline {
@@ -14,22 +50,28 @@
   --font-mono: var(--font-google-sans-code);
 }
 
+/* Skip transitions until the first paint has settled, so the initial
+   time-based theme never flashes or fades in from the other palette. */
+html:not(.theme-ready) * {
+  transition: none !important;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-google-sans-code), monospace;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
 }
 
 .hero-bg {
   background-color: var(--background);
   background-image:
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    radial-gradient(
-      ellipse 70% 55% at 50% 0%,
-      rgba(255, 255, 255, 0.09),
-      transparent 70%
-    );
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 55% at 50% 0%, var(--hero-glow), transparent 70%);
+  transition: background-color 300ms ease;
   background-size: 56px 56px, 56px 56px, 100% 100%;
   background-position: center top, center top, center top;
 }
@@ -76,6 +118,107 @@ body {
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
+  background: var(--glass-bg);
+  border-width: 0.5px;
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+}
+
+.glass-pill {
+  border-radius: 9999px;
+  background:
+    linear-gradient(
+      145deg,
+      var(--pill-highlight) 0%,
+      transparent 38%,
+      transparent 62%,
+      var(--pill-shade) 100%
+    ),
+    var(--pill-fill);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  border: 0.5px solid var(--pill-border);
+  box-shadow:
+    inset 0 0.5px 0 var(--pill-highlight),
+    inset 0 -0.5px 0 var(--pill-shade),
+    0 6px 20px var(--pill-shadow);
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+/* Pointer-reactive liquid glass: a specular sheen and a glowing ring that
+   follow the cursor via --mx / --my, set on pointermove. */
+.glass-reactive {
+  isolation: isolate;
+  transition:
+    transform 250ms ease,
+    border-color 300ms ease;
+}
+
+.glass-reactive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    120px circle at var(--mx, 50%) var(--my, 50%),
+    var(--sheen-pill),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+
+.glass-reactive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 0.5px;
+  background: radial-gradient(
+    140px circle at var(--mx, 50%) var(--my, 50%),
+    var(--ring-glow),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+
+.glass-reactive:hover::before {
+  opacity: 0.8;
+}
+
+.glass-reactive:hover::after {
+  opacity: 1;
+}
+
+.glass-pill.glass-reactive:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.glass-panel.glass-reactive::before {
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--sheen-card),
+    transparent 70%
+  );
+}
+
+.glass-panel.glass-reactive:hover {
+  transform: perspective(900px) rotateX(calc(var(--py, 0) * -2.5deg))
+    rotateY(calc(var(--px, 0) * 2.5deg)) translateY(-2px);
 }

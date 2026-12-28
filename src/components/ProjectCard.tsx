@@ -1,57 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useGlassPointer } from "@/lib/useGlassPointer";
 
 type ProjectCardProps = {
   title: string;
   current?: boolean;
-  logoSrc?: string;
   imageSrc?: string;
   placeholderClassName?: string;
   description: string;
-  showMore?: boolean;
 };
 
 export default function ProjectCard({
   title,
   current,
-  logoSrc,
   imageSrc,
   placeholderClassName,
   description,
-  showMore,
 }: ProjectCardProps) {
-  const [aura, setAura] = useState({ x: 50, y: 50, opacity: 0 });
-
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setAura({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-      opacity: 1,
-    });
-  }
-
-  function handleMouseLeave() {
-    setAura((prev) => ({ ...prev, opacity: 0 }));
-  }
+  const glass = useGlassPointer<HTMLDivElement>();
 
   return (
     <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="glass-panel relative w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 p-3 transition-colors duration-300 hover:border-white/20"
+      {...glass}
+      className="glass-panel glass-reactive group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-[var(--glass-border)] p-3 transition-colors duration-300 hover:border-[var(--glass-border-hover)]"
     >
-      {/* Cursor-following aura */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          opacity: aura.opacity,
-          background: `radial-gradient(360px circle at ${aura.x}% ${aura.y}%, rgba(184, 255, 117, 0.12), transparent 70%)`,
-        }}
-      />
-
       <div className="relative flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span
@@ -73,38 +45,27 @@ export default function ProjectCard({
             </span>
           )}
         </div>
-        {logoSrc && (
-          <img
-            src={logoSrc}
-            alt=""
-            aria-hidden
-            className="h-6 w-5 shrink-0 object-contain"
-          />
-        )}
       </div>
 
-      <div className="relative mt-3 flex flex-col gap-3 md:flex-row md:items-stretch">
+      <div className="relative mt-3 overflow-hidden rounded-lg">
         {imageSrc ? (
           <img
             src={imageSrc}
             alt={`${title} project preview`}
-            className="aspect-[4/5] w-full min-w-0 rounded-xl object-cover md:flex-1"
+            className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
           <div
             aria-hidden
-            className={`aspect-[4/5] w-full min-w-0 rounded-xl md:flex-1 ${
+            className={`aspect-[4/3] w-full ${
               placeholderClassName ?? "bg-white/10"
             }`}
           />
         )}
+      </div>
 
-        <div className="flex min-w-0 flex-col justify-between gap-3 text-[15px] text-[var(--foreground)] md:flex-1">
-          <p className="leading-relaxed">{description}</p>
-          {showMore && (
-            <span className="self-end text-[var(--accent)]">more</span>
-          )}
-        </div>
+      <div className="relative mt-3 flex flex-1 flex-col justify-between gap-2 text-[14px] text-[var(--foreground)]">
+        <p className="leading-relaxed">{description}</p>
       </div>
     </div>
   );
