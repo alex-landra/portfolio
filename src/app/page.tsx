@@ -24,8 +24,17 @@ export default function Home() {
             product management — on iconic products used by hundreds of
             millions.
           </p>
-          <p className="mt-8 font-mono text-[13px] lowercase text-[var(--foreground)] opacity-40">
-            work in progress
+          <p className="mt-8 inline-flex items-center gap-2 font-mono text-[13px] lowercase">
+            <span
+              aria-hidden
+              className="relative inline-flex h-2 w-2 items-center justify-center"
+            >
+              <span className="absolute inline-flex h-2 w-2 animate-ping rounded-full bg-[var(--accent)] opacity-60" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+            </span>
+            <span className="text-[var(--foreground)] opacity-50">
+              work in progress
+            </span>
           </p>
         </main>
       </section>
