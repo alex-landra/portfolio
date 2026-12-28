@@ -28,12 +28,20 @@ const PROJECTS = [
   },
 ];
 
-export default function ProjectsSection() {
+export default function ProjectsSection({ visible = true }: { visible?: boolean }) {
   return (
     <section id="projects" className="px-6 pb-10 md:pb-16">
       <div className="mx-auto grid max-w-[820px] grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5">
-        {PROJECTS.map((project) => (
-          <ProjectCard key={project.title} {...project} />
+        {PROJECTS.map((project, i) => (
+          <div
+            key={project.title}
+            className={`h-full transition-[opacity,translate] duration-500 ease-out ${
+              visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+            }`}
+            style={{ transitionDelay: visible ? `${i * 90}ms` : "0ms" }}
+          >
+            <ProjectCard {...project} />
+          </div>
         ))}
       </div>
     </section>

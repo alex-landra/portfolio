@@ -9,11 +9,11 @@ const TOTAL_CHARS = FULL_TEXT.length;
 const ACCENT_WORD = "craft";
 
 function getCharDelay(index: number) {
-  if (index === LINE1.length) return 280;
+  if (index === LINE1.length) return 160;
   const nextChar = FULL_TEXT[index];
-  if (nextChar === ".") return 240;
-  if (nextChar === " ") return 80 + Math.random() * 60;
-  return 45 + Math.random() * 70;
+  if (nextChar === ".") return 110;
+  if (nextChar === " ") return 30 + Math.random() * 40;
+  return 18 + Math.random() * 38;
 }
 
 function useTypewriter(total: number) {
@@ -45,11 +45,15 @@ function TypedLine2({ typed }: { typed: string }) {
   );
 }
 
-export default function Hero() {
+export default function Hero({ onDone }: { onDone?: () => void }) {
   const count = useTypewriter(TOTAL_CHARS);
   const done = count >= TOTAL_CHARS;
   const line1 = LINE1.slice(0, Math.min(count, LINE1.length));
   const line2 = LINE2.slice(0, Math.max(0, count - LINE1.length));
+
+  useEffect(() => {
+    if (done) onDone?.();
+  }, [done, onDone]);
 
   return (
     <main className="flex flex-1 flex-col items-center justify-center px-6 pb-12 text-center">
