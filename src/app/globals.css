@@ -19,6 +19,8 @@
   --sheen-pill: rgba(255, 255, 255, 0.12);
   --sheen-card: rgba(184, 255, 117, 0.07);
   --ring-glow: rgba(184, 255, 117, 0.4);
+  --grid-glow-line: rgba(184, 255, 117, 0.5);
+  --grid-glow-halo: rgba(184, 255, 117, 0.35);
 }
 
 :root[data-theme="light"] {
@@ -40,6 +42,8 @@
   --sheen-pill: rgba(255, 255, 255, 0.55);
   --sheen-card: rgba(63, 122, 14, 0.06);
   --ring-glow: rgba(63, 122, 14, 0.32);
+  --grid-glow-line: rgba(63, 122, 14, 0.32);
+  --grid-glow-halo: rgba(63, 122, 14, 0.22);
 }
 
 @theme inline {
@@ -74,6 +78,37 @@ body {
   transition: background-color 300ms ease;
   background-size: 56px 56px, 56px 56px, 100% 100%;
   background-position: center top, center top, center top;
+}
+
+.grid-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease;
+  background-image:
+    linear-gradient(to bottom, var(--grid-glow-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-glow-line) 1px, transparent 1px);
+  background-size: 56px 56px, 56px 56px;
+  background-position: center top, center top;
+  -webkit-mask-image: radial-gradient(
+    circle 280px at var(--gx, 50%) var(--gy, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.6) 30%,
+    transparent 70%
+  );
+  mask-image: radial-gradient(
+    circle 280px at var(--gx, 50%) var(--gy, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.6) 30%,
+    transparent 70%
+  );
+  filter: drop-shadow(0 0 6px var(--grid-glow-halo));
+}
+
+.grid-glow.is-active {
+  opacity: 1;
 }
 
 ::selection {

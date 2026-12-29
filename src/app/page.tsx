@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ExperienceSection from "@/components/ExperienceSection";
 import FloatingNav from "@/components/FloatingNav";
+import GridGlow from "@/components/GridGlow";
 import Hero from "@/components/Hero";
 import ProjectsSection from "@/components/ProjectsSection";
 import SiteHeader from "@/components/SiteHeader";
@@ -12,7 +13,8 @@ export default function Home() {
   const [heroDone, setHeroDone] = useState(false);
 
   return (
-    <div className="hero-bg flex min-h-dvh flex-col">
+    <div className="hero-bg relative isolate flex min-h-dvh flex-col">
+      <GridGlow />
       <section id="home" className="flex min-h-[68dvh] flex-col">
         <SiteHeader />
         <Hero onDone={() => setHeroDone(true)} />
