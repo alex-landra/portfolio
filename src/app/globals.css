@@ -19,8 +19,8 @@
   --sheen-pill: rgba(255, 255, 255, 0.12);
   --sheen-card: rgba(184, 255, 117, 0.07);
   --ring-glow: rgba(184, 255, 117, 0.4);
-  --grid-glow-line: rgba(184, 255, 117, 0.5);
-  --grid-glow-halo: rgba(184, 255, 117, 0.35);
+  --grid-glow-line: rgba(184, 255, 117, 0.3);
+  --grid-glow-halo: rgba(184, 255, 117, 0.18);
 }
 
 :root[data-theme="light"] {
@@ -42,8 +42,8 @@
   --sheen-pill: rgba(255, 255, 255, 0.55);
   --sheen-card: rgba(63, 122, 14, 0.06);
   --ring-glow: rgba(63, 122, 14, 0.32);
-  --grid-glow-line: rgba(63, 122, 14, 0.32);
-  --grid-glow-halo: rgba(63, 122, 14, 0.22);
+  --grid-glow-line: rgba(63, 122, 14, 0.2);
+  --grid-glow-halo: rgba(63, 122, 14, 0.12);
 }
 
 @theme inline {
@@ -93,18 +93,18 @@ body {
   background-size: 56px 56px, 56px 56px;
   background-position: center top, center top;
   -webkit-mask-image: radial-gradient(
-    circle 280px at var(--gx, 50%) var(--gy, 50%),
+    circle 240px at var(--gx, 50%) var(--gy, 50%),
     #000 0%,
-    rgba(0, 0, 0, 0.6) 30%,
+    rgba(0, 0, 0, 0.55) 28%,
     transparent 70%
   );
   mask-image: radial-gradient(
-    circle 280px at var(--gx, 50%) var(--gy, 50%),
+    circle 240px at var(--gx, 50%) var(--gy, 50%),
     #000 0%,
-    rgba(0, 0, 0, 0.6) 30%,
+    rgba(0, 0, 0, 0.55) 28%,
     transparent 70%
   );
-  filter: drop-shadow(0 0 6px var(--grid-glow-halo));
+  filter: drop-shadow(0 0 4px var(--grid-glow-halo));
 }
 
 .grid-glow.is-active {
