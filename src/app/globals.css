@@ -111,15 +111,6 @@ body {
   opacity: 1;
 }
 
-.tilt-scene {
-  transform-style: preserve-3d;
-  transform: perspective(1600px)
-    rotateX(calc(var(--ty, 0) * -0.7deg))
-    rotateY(calc(var(--tx, 0) * 0.7deg))
-    translate3d(calc(var(--tx, 0) * -3px), calc(var(--ty, 0) * -3px), 0);
-  will-change: transform;
-}
-
 ::selection {
   background: var(--accent);
   color: var(--background);
